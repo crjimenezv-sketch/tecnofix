@@ -1,0 +1,7 @@
+package cl.duoc.tecnofix.excepciones;
+
+public class ValidacionException extends Exception {
+    public ValidacionException(String mensaje) {
+        super(mensaje);
+    }
+}
