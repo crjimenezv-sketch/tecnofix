@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.tecnofix.controlador.MainController"
+            style="-fx-background-color: #f4f6f9;">
+
+    <top>
+        <VBox spacing="12" style="-fx-background-color: #1e293b; -fx-padding: 18;">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="TecnoFix | Taller de Servicio Técnico"
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Oracle SQL + JavaFX"
+                       style="-fx-text-fill: #38bdf8; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Barra de Filtro Combinado (Interfaz I3) -->
+            <HBox spacing="10" alignment="CENTER_LEFT"
+                  style="-fx-background-color: #334155; -fx-padding: 10; -fx-background-radius: 6;">
+                <Label text="Buscar (Código / RUT / Cliente / Equipo):" style="-fx-text-fill: #e2e8f0;"/>
+                <TextField fx:id="txtBuscar" promptText="Ej: NB-1001, 18456321-5 o Camila..." HBox.hgrow="ALWAYS"/>
+                <Label text="Tipo:" style="-fx-text-fill: #e2e8f0;"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="140"/>
+                <Button text="Limpiar" onAction="#handleLimpiarFiltros"
+                        style="-fx-background-color: #64748b; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="10" left="15"/>
+            </padding>
+            <TableView fx:id="tablaDispositivos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="210"/>
+                    <TableColumn fx:id="colDetalle" text="Especificaciones" prefWidth="150"/>
+                    <TableColumn fx:id="colCliente" text="Cliente (RUT)" prefWidth="220"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
+                    <TableColumn fx:id="colTarifa" text="Tarifa" prefWidth="105"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" style="-fx-background-color: #e2e8f0; -fx-padding: 12 15 12 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="+ Nuevo Ingreso" onAction="#handleNuevoDispositivo"
+                        style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Editar Orden" onAction="#handleEditarDispositivo"
+                        style="-fx-background-color: #0f766e; -fx-text-fill: white;"/>
+                <Button text="Avanzar Estado" onAction="#handleAvanzarEstado"
+                        style="-fx-background-color: #d97706; -fx-text-fill: white;"/>
+                <Button text="Ver Ficha" onAction="#handleVerResumen"
+                        style="-fx-background-color: #4f46e5; -fx-text-fill: white;"/>
+                <Button text="Eliminar" onAction="#handleEliminarDispositivo"
+                        style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Recargar BD" onAction="#cargarDatosDesdeBD"/>
+            </HBox>
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Label fx:id="lblTotalEquipos" text="Equipos mostrados: 0" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblRecaudacionEstimada" text="Total estimado: $0"
+                       style="-fx-font-weight: bold; -fx-text-fill: #0f766e;"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
